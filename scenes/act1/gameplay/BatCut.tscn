@@ -1,0 +1,105 @@
+[gd_scene format=3 uid="uid://dbfnqouhuq314"]
+
+[ext_resource type="Texture2D" uid="uid://bndyy2221cwt0" path="res://scenes/act1/gameplay/assets/Dial2Fi.jpg" id="1_c10na"]
+[ext_resource type="Texture2D" uid="uid://d22rhjxy3bgi2" path="res://Main Menu/assets/main_menu_background.png" id="2_tem0x"]
+[ext_resource type="Texture2D" uid="uid://bx5dooqymfya5" path="res://scenes/act1/gameplay/assets/Dial2.png" id="4_yr6eu"]
+[ext_resource type="Script" uid="uid://p4igy2ak1j8d" path="res://scenes/act1/gameplay/scripts/MiaRel.gd" id="5_acgxi"]
+[ext_resource type="FontFile" uid="uid://c8advutgufax8" path="res://Main Menu/fonts/static/LibreFranklin-MediumItalic.ttf" id="6_yark2"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fjpkf"]
+bg_color = Color(0.22745098, 0.22745098, 0.22745098, 0.7294118)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(18.892157, 18.892157, 18.892157, 1)
+border_blend = true
+
+[node name="DialBreath" type="Node2D" unique_id=165784648]
+
+[node name="Game" type="Node2D" parent="." unique_id=1199751997]
+
+[node name="BG_3" type="Sprite2D" parent="Game" unique_id=2066503705]
+position = Vector2(1201.4999, 678.00006)
+scale = Vector2(1.9058543, 1.6085409)
+texture = ExtResource("1_c10na")
+
+[node name="BG_2" type="Sprite2D" parent="Game" unique_id=1739849379]
+position = Vector2(1209.5001, 685)
+scale = Vector2(1.2619792, 1.2703704)
+texture = ExtResource("2_tem0x")
+
+[node name="BG_1" type="Sprite2D" parent="Game" unique_id=1134533721]
+position = Vector2(1202.0001, 682)
+scale = Vector2(1.9050635, 1.6180308)
+texture = ExtResource("4_yr6eu")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1464944664]
+script = ExtResource("5_acgxi")
+
+[node name="Fade" type="ColorRect" parent="CanvasLayer" unique_id=144349067]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.012617188, 0.012617188, 0.012617188, 1)
+
+[node name="TextboxContainer" type="MarginContainer" parent="CanvasLayer" unique_id=1410104813]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 150.0
+offset_top = -221.0
+offset_right = -118.0
+offset_bottom = -25.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="Panel" type="Panel" parent="CanvasLayer/TextboxContainer" unique_id=1262960305]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_fjpkf")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/TextboxContainer" unique_id=1255392946]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="Panel" type="Panel" parent="CanvasLayer/TextboxContainer/MarginContainer" unique_id=1795444007]
+visible = false
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/TextboxContainer/MarginContainer" unique_id=1940518486]
+layout_mode = 2
+
+[node name="Start" type="Label" parent="CanvasLayer/TextboxContainer/MarginContainer/HBoxContainer" unique_id=1025658356]
+custom_minimum_size = Vector2(7, 0)
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 30
+text = "*"
+
+[node name="Label" type="Label" parent="CanvasLayer/TextboxContainer/MarginContainer/HBoxContainer" unique_id=422615178]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_override_fonts/font = ExtResource("6_yark2")
+theme_override_font_sizes/font_size = 30
+text = "narration_script"
+autowrap_mode = 3
+clip_text = true
+
+[node name="End" type="Label" parent="CanvasLayer/TextboxContainer/MarginContainer/HBoxContainer" unique_id=1193882055]
+custom_minimum_size = Vector2(7, 0)
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_font_sizes/font_size = 30
+text = "v"

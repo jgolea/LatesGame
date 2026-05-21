@@ -1,0 +1,129 @@
+[gd_scene format=3 uid="uid://fxcv7tnr8034"]
+
+[ext_resource type="Texture2D" uid="uid://cow6cmgs1fo1s" path="res://scenes/act1/gameplay/assets/LunchTime.jpg" id="1_paa4g"]
+[ext_resource type="Texture2D" uid="uid://bat6prkt4otqc" path="res://scenes/act1/gameplay/assets/MiaStrug.jpg" id="1_y4nbb"]
+[ext_resource type="Texture2D" uid="uid://braatcaban058" path="res://scenes/act1/gameplay/assets/StLunch.jpg" id="2_utj8b"]
+[ext_resource type="Texture2D" uid="uid://37ygqsr4oe0a" path="res://scenes/act1/gameplay/assets/MiaProb2.jpg" id="2_xmtb2"]
+[ext_resource type="Texture2D" uid="uid://62wi6unbm8hr" path="res://scenes/act1/gameplay/assets/RecitAlex.jpg" id="3_y4nbb"]
+[ext_resource type="Texture2D" uid="uid://ckleug0icaav" path="res://scenes/act1/gameplay/assets/AlexHand.jpg" id="4_utj8b"]
+[ext_resource type="Texture2D" uid="uid://bcg1vxu4cn5jk" path="res://scenes/act1/gameplay/assets/AlexClass.jpg" id="5_ebbth"]
+[ext_resource type="Script" uid="uid://0ydp4xjwu6c7" path="res://scenes/act1/gameplay/scripts/ClassConNarr.gd" id="5_utj8b"]
+[ext_resource type="FontFile" uid="uid://c8advutgufax8" path="res://Main Menu/fonts/static/LibreFranklin-MediumItalic.ttf" id="6_ebbth"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fjpkf"]
+bg_color = Color(0.22745098, 0.22745098, 0.22745098, 0.7294118)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(18.892157, 18.892157, 18.892157, 1)
+border_blend = true
+
+[node name="ClassCon" type="Node2D" unique_id=165784648]
+
+[node name="Game" type="Node2D" parent="." unique_id=1199751997]
+
+[node name="BG_7" type="Sprite2D" parent="Game" unique_id=1460074273]
+position = Vector2(1199.9999, 674.99994)
+scale = Vector2(2.1332147, 1.6037961)
+texture = ExtResource("1_y4nbb")
+
+[node name="BG_6" type="Sprite2D" parent="Game" unique_id=822337349]
+position = Vector2(1200.0001, 674.99994)
+scale = Vector2(2.133215, 1.6037961)
+texture = ExtResource("2_utj8b")
+
+[node name="BG_5" type="Sprite2D" parent="Game" unique_id=517957169]
+position = Vector2(1200.0001, 674.99994)
+scale = Vector2(2.1504033, 1.6037961)
+texture = ExtResource("1_paa4g")
+
+[node name="BG_4" type="Sprite2D" parent="Game" unique_id=2080919624]
+position = Vector2(1200, 675)
+scale = Vector2(2.1370108, 1.6037961)
+texture = ExtResource("2_xmtb2")
+
+[node name="BG_3" type="Sprite2D" parent="Game" unique_id=309495568]
+position = Vector2(1200, 675)
+scale = Vector2(2.1294327, 1.6037959)
+texture = ExtResource("3_y4nbb")
+
+[node name="BG_2" type="Sprite2D" parent="Game" unique_id=1739849379]
+position = Vector2(1201.5, 675.5)
+scale = Vector2(2.1099386, 1.6026098)
+texture = ExtResource("4_utj8b")
+
+[node name="BG_1" type="Sprite2D" parent="Game" unique_id=1134533721]
+position = Vector2(1198.4999, 675.5)
+scale = Vector2(2.1396797, 1.6026098)
+texture = ExtResource("5_ebbth")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1464944664]
+script = ExtResource("5_utj8b")
+
+[node name="Fade" type="ColorRect" parent="CanvasLayer" unique_id=144349067]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.012617188, 0.012617188, 0.012617188, 1)
+
+[node name="TextboxContainer" type="MarginContainer" parent="CanvasLayer" unique_id=1410104813]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 150.0
+offset_top = -221.0
+offset_right = -118.0
+offset_bottom = -25.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="Panel" type="Panel" parent="CanvasLayer/TextboxContainer" unique_id=1262960305]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_fjpkf")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/TextboxContainer" unique_id=1255392946]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="Panel" type="Panel" parent="CanvasLayer/TextboxContainer/MarginContainer" unique_id=1795444007]
+visible = false
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/TextboxContainer/MarginContainer" unique_id=1940518486]
+layout_mode = 2
+
+[node name="Start" type="Label" parent="CanvasLayer/TextboxContainer/MarginContainer/HBoxContainer" unique_id=1025658356]
+custom_minimum_size = Vector2(7, 0)
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 30
+text = "*"
+
+[node name="Label" type="Label" parent="CanvasLayer/TextboxContainer/MarginContainer/HBoxContainer" unique_id=422615178]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_override_fonts/font = ExtResource("6_ebbth")
+theme_override_font_sizes/font_size = 30
+text = "narration_script"
+autowrap_mode = 3
+clip_text = true
+
+[node name="End" type="Label" parent="CanvasLayer/TextboxContainer/MarginContainer/HBoxContainer" unique_id=1193882055]
+custom_minimum_size = Vector2(7, 0)
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_font_sizes/font_size = 30
+text = "v"

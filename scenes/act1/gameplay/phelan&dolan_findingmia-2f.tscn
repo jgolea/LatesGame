@@ -1,0 +1,129 @@
+[gd_scene format=3 uid="uid://dh4owsdtrnj6m"]
+
+[ext_resource type="Texture2D" uid="uid://boh0uf1qpqidp" path="res://scenes/act1/gameplay/assets/phelan 2nd floor - 01.png" id="1_a03fq"]
+[ext_resource type="PackedScene" uid="uid://d10qeytqsiyse" path="res://scenes/act1/gameplay/player.tscn" id="2_0xgxi"]
+[ext_resource type="Texture2D" uid="uid://cgcxp8jlkqdxo" path="res://scenes/act1/gameplay/assets/phelan 2nd floor - 02.png" id="2_ucjk4"]
+[ext_resource type="Script" uid="uid://rnxqwobfg2wu" path="res://scenes/act1/gameplay/scripts/1st_phellan_fade.gd" id="3_ucjk4"]
+[ext_resource type="Texture2D" uid="uid://iwy18nb26ve2" path="res://scenes/act1/gameplay/assets/2f_stairs.png" id="4_0xgxi"]
+[ext_resource type="Script" uid="uid://byjh1t8u1l6rr" path="res://scenes/act1/gameplay/scripts/2f_stairs.gd" id="5_a03fq"]
+
+[sub_resource type="GDScript" id="GDScript_wrm1d"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0xgxi"]
+size = Vector2(8977, 509)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ucjk4"]
+size = Vector2(8977, 460)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ocr0q"]
+size = Vector2(1089, 612)
+
+[node name="Game" type="Node2D" unique_id=1132387809]
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="." unique_id=619607089]
+scroll_limit_begin = Vector2(1000, 1000)
+script = SubResource("GDScript_wrm1d")
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="ParallaxBackground" unique_id=2037329698]
+position = Vector2(73, 23)
+scale = Vector2(1.2000003, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer" unique_id=701569263]
+texture_filter = 1
+texture_repeat = 2
+position = Vector2(-52.49999, -18)
+scale = Vector2(3.11811, 3.3058038)
+texture = ExtResource("1_a03fq")
+centered = false
+
+[node name="ParallaxLayer2" type="ParallaxLayer" parent="ParallaxBackground" unique_id=1876822353]
+position = Vector2(73, 23)
+scale = Vector2(1.2000003, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer2" unique_id=1126882868]
+texture_filter = 1
+texture_repeat = 2
+position = Vector2(7402.499, -18.00003)
+scale = Vector2(1.0395828, 1.3088888)
+texture = ExtResource("2_ucjk4")
+centered = false
+
+[node name="ParallaxLayer3" type="ParallaxLayer" parent="ParallaxBackground" unique_id=1503065233]
+position = Vector2(73, 23)
+scale = Vector2(1.2000003, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer3" unique_id=1860426378]
+texture_filter = 1
+texture_repeat = 2
+position = Vector2(14851.66, -22.999992)
+scale = Vector2(3.11811, 3.3058038)
+texture = ExtResource("1_a03fq")
+centered = false
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=819886046]
+
+[node name="CollisionShape2fCeil" type="CollisionShape2D" parent="StaticBody2D" unique_id=251921171]
+position = Vector2(4478.5, 244.5)
+shape = SubResource("RectangleShape2D_0xgxi")
+
+[node name="CollisionShape2fFloor" type="CollisionShape2D" parent="StaticBody2D" unique_id=2054228660]
+position = Vector2(4478.5, 1702)
+shape = SubResource("RectangleShape2D_ucjk4")
+
+[node name="2f_Stairs" type="Node2D" parent="." unique_id=1220509514]
+script = ExtResource("5_a03fq")
+
+[node name="Sprite2D" type="Sprite2D" parent="2f_Stairs" unique_id=1550972360]
+position = Vector2(4028.0002, 632.5)
+scale = Vector2(3.0103087, 2.6164951)
+texture = ExtResource("4_0xgxi")
+
+[node name="Label" type="Label" parent="2f_Stairs" unique_id=1511791227]
+offset_left = 3752.0
+offset_top = 292.0
+offset_right = 4130.0
+offset_bottom = 361.0
+theme_override_colors/font_color = Color(18.892002, 18.892002, 18.892002, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 4
+theme_override_constants/shadow_offset_y = 9
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 50
+text = "Press E to go down"
+
+[node name="Area2D" type="Area2D" parent="2f_Stairs" unique_id=2133245475]
+position = Vector2(-729, -160)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="2f_Stairs/Area2D" unique_id=1894611565]
+position = Vector2(4735.5, 1122)
+shape = SubResource("RectangleShape2D_ocr0q")
+
+[node name="PLAYER" parent="." unique_id=278288787 groups=["player"] instance=ExtResource("2_0xgxi")]
+position = Vector2(4066, 1458.9999)
+scale = Vector2(2.0745668, 2.1290193)
+
+[node name="Camera2D" type="Camera2D" parent="PLAYER" unique_id=136866532]
+position = Vector2(8.194491, -325.97162)
+scale = Vector2(0.99466753, 0.9491912)
+limit_left = 16
+limit_top = 8
+limit_right = 8951
+limit_bottom = 1474
+position_smoothing_enabled = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=323021034]
+script = ExtResource("3_ucjk4")
+
+[node name="Fade" type="ColorRect" parent="CanvasLayer" unique_id=1071373893]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 604.0
+offset_top = 347.0
+offset_right = 604.0
+offset_bottom = 347.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.012617188, 0.012617188, 0.012617188, 1)
